@@ -1,0 +1,52 @@
+.puzzle-page{position:relative;z-index:1;max-width:1280px;padding:48px 4%;margin:auto}
+.puzzle-intro{text-align:center;max-width:660px;margin:0 auto 44px}
+.puzzle-intro h1{font-size:56px;line-height:1.2;margin:16px 0}
+.puzzle-intro>p:last-child{line-height:2;color:var(--muted)}
+.poster-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.poster-gallery article{border:1px solid var(--line);border-radius:24px;padding:18px;background:var(--card);transition:transform .3s,border-color .3s,box-shadow .3s}
+.poster-gallery article:hover{transform:translateY(-5px);border-color:rgba(226,172,84,.4);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.poster-gallery article.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 44px rgba(0,0,0,.45)}
+.poster-gallery img{width:100%;aspect-ratio:1055/1492;object-fit:contain;display:block;border-radius:14px;background:#0d1119}
+.poster-gallery h2{font-size:24px}
+.poster-gallery .choose{width:100%;font-size:15.5px;margin-top:6px}
+.story{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.story label{display:block;margin-bottom:10px;font-weight:600;font-size:14.5px;color:var(--gold-2)}
+audio{display:block;width:100%;height:42px;border-radius:10px;opacity:.92}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13.5px;color:var(--muted);transition:color .25s}
+summary:hover{color:var(--ink)}
+details p{font-size:14.5px;line-height:2.1;color:#cfd5dc}
+.voice-note{font-size:12.5px;color:var(--muted);text-align:center;margin:26px 0 44px}
+.game{scroll-margin-top:100px;border-top:1px solid var(--line);padding-top:44px;display:grid;grid-template-columns:1fr 1.25fr;gap:50px}
+.game h2{font-size:32px}
+.game-copy>p{line-height:2;color:var(--muted)}
+.game-copy label{display:block;margin:26px 0 10px;font-weight:600;font-size:14.5px}
+.game select{font:inherit;padding:12px 18px;background-color:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:100%;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23e2ac54' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center}
+.game-stats{display:flex;justify-content:space-between;margin:26px 0 14px;font-size:14px;color:var(--muted)}
+.game-stats b{display:block;font-size:26px;color:var(--ink);font-family:'Readex Pro',sans-serif}
+.progress-track{height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.progress-track>div{height:100%;background:var(--grad-gold);border-radius:6px;transition:width .25s}
+.game-actions{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.game-actions button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:13.5px;color:var(--ink);transition:border-color .25s,background .25s}
+.game-actions button:hover{border-color:rgba(226,172,84,.5);background:rgba(226,172,84,.08)}
+.board-area{position:relative;align-self:start;max-width:560px;width:100%;margin:auto}
+.board{direction:ltr;display:grid;aspect-ratio:1055/1492;width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0d1119;gap:2px;touch-action:pan-y;box-shadow:var(--shadow)}
+.tile{padding:0;border:0;border-radius:0;background-repeat:no-repeat;position:relative;min-width:0;touch-action:pan-y}
+.tile.selected{outline:4px solid var(--gold-2);outline-offset:-4px;z-index:1}
+.tile.correct:after{content:'✓';position:absolute;bottom:4px;right:4px;border-radius:50%;background:var(--grad-gold);color:#191204;width:18px;height:18px;font:700 12px/18px sans-serif}
+.tile:focus-visible{outline:4px solid var(--gold-2);outline-offset:-4px;z-index:2}
+.board-area>p{font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+#reference-image{position:absolute;top:0;left:0;width:100%;aspect-ratio:1055/1492;border:3px solid var(--gold);border-radius:18px;pointer-events:none}
+#celebrate{background:rgba(226,172,84,.08);border:1px solid rgba(226,172,84,.4);border-radius:18px;padding:22px;margin-top:22px}
+#celebrate h2{font-size:26px;color:var(--gold-2)}
+@media(max-width:760px){
+  .poster-gallery{grid-template-columns:1fr;max-width:420px;margin:auto;gap:28px}
+  .puzzle-intro h1{font-size:40px}
+  .poster-gallery article{padding:16px}
+  .game{grid-template-columns:1fr;gap:26px}
+  .game h2{font-size:27px}
+  .board-area{max-width:430px}
+  .puzzle-page{padding-top:30px}
+  .game-copy>p{font-size:15px}
+}
