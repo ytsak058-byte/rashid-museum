@@ -13,7 +13,7 @@ const CARDS=[
 let pairCount=6,deck=[],first=null,lock=false,matched=0,moves=0,seconds=0,timer=null,started=false;
 function fmtTime(s){return number(Math.floor(s/60))+':'+String(s%60).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
 function bestKey(){return 'rashid-memory-best-'+pairCount}
-function showBest(){const b=localStorage.getItem(bestKey());$('#memory-best').textContent=b?number(b)+' محاولة':'—'}
+function showBest(){const b=localStorage.getItem(bestKey());$('#memory-best').textContent=b?number(Number(b))+' محاولة':'—'}
 function startTimer(){if(timer)return;timer=setInterval(()=>{seconds++;$('#memory-time').textContent=fmtTime(seconds)},1000)}
 function stopTimer(){clearInterval(timer);timer=null}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
